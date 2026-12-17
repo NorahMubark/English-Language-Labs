@@ -7,8 +7,11 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="stylesheet" href="lab-fonts.css"><link rel="stylesheet" href="lab-style.css">
 <style>
-.hero .tx{padding-block:clamp(28px,5vw,60px) 0}
-@media(min-width:900px){.hero .tx{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:40px;align-items:center}.hero h1{order:2;font-size:clamp(44px,5.2vw,64px)}}
+.hero{background:linear-gradient(#6cc5ee,#c4e9f8)}.hero>.cl0{position:absolute;inset:0;width:100%;height:100%}
+.hero .tx{padding-block:clamp(20px,3vw,40px) 0;display:grid;justify-items:center;width:100%}.hero h1{width:min(1010px,100%);justify-self:end;font-size:16px}.hero h1 svg{display:block;width:100%;height:auto;overflow:visible}.hero .tx p{font:700 clamp(20px,2.3vw,29px)/1.5 var(--d);margin:10px 0 14px;text-align:center;max-width:none}
+.hero #hero{position:relative;z-index:1}.hero #hero svg{height:clamp(220px,21vw,400px)}
+@media(min-width:900px){.hero .und{justify-self:end;width:calc(min(1010px,100%)*.8)}}
+.hero .und{text-align:center}.ban0{animation:fly 5s ease-in-out infinite alternate}@keyframes fly{to{transform:translate(10px,-9px)}}
 .lv{background:#fff;padding-block:40px 50px}.lv h2{font-size:clamp(28px,4vw,42px);margin-bottom:18px}
 .bp{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,2fr) 190px;background:#1580b4;color:#fff;border-radius:28px;text-decoration:none;overflow:hidden;transition:transform .18s}.bp:hover{transform:translateY(-4px)}
 .bp svg{width:100%;height:100%;display:block;object-fit:cover}.bp .m{padding:26px;display:grid;align-content:center;gap:6px}.bp h3{font-size:clamp(30px,4vw,46px)}.bp p{font-size:18px;max-width:46ch}
@@ -20,8 +23,8 @@
 </style>
 </head>
 <body>
-<header class="hero"><div class="wrap tx"><h1 dir="ltr" style="text-align:left">English Language Labs</h1><p>اختاري ربعك الدراسي، وتعلمي الإنجليزية بالصوت والصورة واللعب. كتاب Life 1 كاملًا: 12 وحدة على ثلاثة أرباع.</p></div><div id="hero"></div></header>
-<main><section class="lv"><div class="wrap"><h2>اختاري رحلتك</h2>
+<header class="hero"><svg class="cl0" viewBox="0 0 1600 400" preserveAspectRatio="xMidYMid slice" aria-hidden="true" id="clouds"></svg><div class="wrap tx"><h1 aria-label="English Language Labs" id="ban"></h1><div class="und"><p>العبي، واسمعي، وتكلمي الإنجليزية بثقة.</p><a class="btn s" href="#trips">ابدئي الآن</a></div></div><div id="hero"></div></header>
+<main><section class="lv" id="trips"><div class="wrap"><h2>اختاري رحلتك</h2>
 <div id="bps"></div>
 <div class="rest" id="rest"></div></div></section>
 <section class="how"><div class="wrap" id="how"></div></section>
@@ -31,7 +34,11 @@
 <script>
 {
 const $q=s=>document.querySelector(s);
-$q('#hero').innerHTML=PIC(1200,400,R(0,0,1200,400,'#8fd6f5')+im('cloud',120,40,110)+im('cloud',820,20,130)+'<path d="M0 300Q260 220 560 280T1200 250V400H0Z" fill="#7cc98a"/>'+im('globe-showing-europe-africa',500,70,250)+'<path d="M300 300Q420 20 640 60T930 250" stroke="#fff" stroke-width="6" stroke-dasharray="2 16" stroke-linecap="round" fill="none"/>'+im('airplane',640,6,110)+'<path d="M0 346Q400 296 760 338T1200 330V400H0Z" fill="#f3d38a"/>'+[['classical-building',60,196,130],['mosque',210,206,130],['hotel',846,188,140],['palm-tree',990,180,150],['beach-with-umbrella',1090,256,100],['woman-with-headscarf',352,232,130],['speech-balloon',446,190,70],['luggage',318,318,56],['woman-student',716,236,126],['open-book',676,322,56]].map(a=>im(...a)).join(''),'','preserveAspectRatio="xMidYMax slice" aria-hidden="true"');
+$q('#clouds').innerHTML=im('cloud',70,120,110)+im('cloud',1180,150,100)+im('cloud',1430,110,120)+im('sun',1320,40,110);
+const wave=(y,a)=>`Q130 ${y-a} 250 ${y}T500 ${y}T750 ${y}`;
+$q('#ban').innerHTML=PIC(1010,190,`<g class="ban0"><path d="M752 92Q790 112 836 88" stroke="#1d2956" stroke-width="4" fill="none"/><path d="M6 34 ${wave(34,26)}V150 Q625 124 500 150T250 150T6 150L44 92Z" fill="#f4604f"/><path d="M60 46Q150 22 250 46T500 46T740 46" fill="none" stroke="#fff" stroke-opacity=".5" stroke-width="3" stroke-dasharray="2 10" stroke-linecap="round"/><text x="404" y="114" text-anchor="middle" font-size="66" font-weight="800" fill="#fff" font-family="Baloo Bhaijaan 2" textLength="640" lengthAdjust="spacingAndGlyphs">English Language Labs</text>${im('airplane',816,0,180)}</g>`,'','aria-hidden="true"');
+const bub=(x,y,w,t,f,d)=>`<g><rect x="${x}" y="${y}" width="${w}" height="50" rx="20" fill="#fff"/><path d="M${x+(d>0?w-44:22)} ${y+46}h22l${d>0?14:-14} 20z" fill="#fff"/><text x="${x+w/2}" y="${y+34}" text-anchor="middle" font-size="27" font-weight="800" fill="${f}" font-family="Baloo Bhaijaan 2">${t}</text></g>`;
+$q('#hero').innerHTML=PIC(1600,310,im('mountain',-30,20,210)+'<path d="M0 190Q300 100 640 170T1250 140T1600 170V310H0Z" fill="#7cc98a"/>'+im('classical-building',190,72,150)+im('mosque',372,74,146)+im('hotel',1060,58,160)+im('school',1236,84,132)+im('palm-tree',1380,50,170)+'<path d="M0 250Q400 196 820 240T1600 226V310H0Z" fill="#f3d38a"/>'+im('bus',250,186,100)+im('beach-with-umbrella',1470,130,130)+im('deciduous-tree',540,104,120)+im('woman-with-headscarf',650,128,150)+im('luggage',606,216,62)+im('woman-student',826,126,150)+im('open-book',970,214,66)+bub(560,62,132,'Hello!','#c73a68',1)+bub(826,54,242,'Nice to meet you!','#1580b4',-1).replace('font-size="27"','font-size="23"'),'','preserveAspectRatio="xMidYMax slice" aria-hidden="true"');
 const SKY=(a,b,l)=>PIC(400,260,R(0,0,400,260,a)+`<path d="M0 200Q110 178 210 194T400 186V260H0Z" fill="${b}"/>`+l.map(x=>im(...x)).join(''),'','preserveAspectRatio="xMidYMid slice"');
 $q('#bps').innerHTML=[
  [1,'الأول','1 إلى 5','#1580b4','من أول تحية إلى الحديث عن الهوايات: التعارف، عالمي، العائلة والأصدقاء، الأماكن، الهوايات.',SKY('#8fd6f5','#f3d38a',[['sun',300,16,74],['airplane',40,24,96],['woman-with-headscarf',120,104,118],['waving-hand',222,92,50],['soccer-ball',330,176,50],['luggage',50,160,62]])],
