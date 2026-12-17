@@ -2,198 +2,116 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="utf-8">
+<title>لوحة المدربة English Language Labs</title>
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>لوحة المدربة · English Language Labs</title>
-<link rel="stylesheet" href="lab-fonts.css">
-<script src="track-config.js"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js"></script>
+<link rel="stylesheet" href="lab-fonts.css"><link rel="stylesheet" href="lab-style.css">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#f3f5fb,#0c1520);--ink:light-dark(#152233,#e8eff8);--soft:light-dark(#5a6c83,#a3b4c8);--card:light-dark(#fff,#162333);--line:light-dark(#dde6f2,#2a3d54);
- --pri:#4e8ad3;--deep:#142f50;--gold:#2d69b3;--silver:#9aa6b5;--bronze:#3a77c2;--ok:#1c416e}
-*{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.7 "Readex Pro",sans-serif}
-h1,h2,h3,.disp{font-family:"Baloo Bhaijaan 2","Readex Pro",sans-serif;line-height:1.3}
-button,input{font:inherit}
-.wrap{max-width:1100px;margin:0 auto;padding:20px 16px 60px}
-header.top{background:linear-gradient(135deg,#1d2956,#1580b4);color:#fff}
-header.top .wrap{padding-block:22px;display:flex;align-items:center;gap:14px;flex-wrap:wrap}
-header.top h1{margin:0;font-size:clamp(22px,4vw,30px)}
-header.top p{margin:2px 0 0;opacity:.85;font-size:14px}
-.home{margin-inline-start:auto;color:#fff;text-decoration:none;background:rgba(255,255,255,.15);padding:8px 14px;border-radius:999px;font-weight:700;font-size:14px}
-.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:20px;box-shadow:0 8px 24px rgba(20,47,80,.06)}
-.btn{background:var(--pri);color:#fff;border:0;border-radius:12px;padding:11px 18px;font-weight:800;cursor:pointer}
-.btn.ghost{background:transparent;color:var(--ink);border:2px solid var(--line)}
-.btn:disabled{opacity:.5;cursor:default}
-input.f{width:100%;padding:11px 12px;border:2px solid var(--line);border-radius:12px;background:var(--card);color:var(--ink);font-size:16px}
-input.f:focus,.btn:focus-visible,.tab:focus-visible{outline:3px solid #a3c2e8;outline-offset:2px}
-input.code{letter-spacing:4px;text-transform:uppercase;direction:ltr;text-align:center;font-weight:800}
-.start{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:20px}
-.start h2{margin:0 0 6px;font-size:20px}.start p{margin:0 0 12px;color:var(--soft);font-size:14px}
-.start .row{display:flex;gap:8px;margin-top:10px}
-.err{color:#cf333b;font-size:14px;min-height:1.4em;margin-top:6px}
-.note{margin-top:16px;color:var(--soft);font-size:14px;line-height:1.8}
-.sess{display:grid;grid-template-columns:auto 1fr;gap:20px;align-items:center;margin-top:20px}
-.qr{width:150px;height:150px;background:#fff;border-radius:12px;padding:8px;display:flex;align-items:center;justify-content:center}
-.qr svg{width:100%;height:100%}
-.codebig{font:800 clamp(40px,8vw,64px)/1 "Baloo Bhaijaan 2",sans-serif;letter-spacing:8px;direction:ltr;display:inline-block;color:var(--pri)}
-.meta{display:flex;gap:10px;flex-wrap:wrap;margin-top:8px}
-.pill{background:light-dark(#ecf1f8,#23364d);padding:4px 12px;border-radius:999px;font-size:14px;font-weight:700}
-.pill.warn{background:#dfe9f6;color:#183962}
-.link{font-size:13px;color:var(--soft);direction:ltr;word-break:break-all;margin-top:6px}
-.tabs{display:flex;gap:8px;margin:22px 0 12px;flex-wrap:wrap;align-items:center}
-.tab{border:2px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:8px 18px;font-weight:800;cursor:pointer}
-.tab[aria-selected=true]{background:var(--deep);border-color:var(--deep);color:#fff}
-.tabs .sp{flex:1}
-.stat{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:14px}
-.stat div{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px;text-align:center}
-.stat b{display:block;font:800 28px/1.2 "Baloo Bhaijaan 2",sans-serif;color:var(--pri)}
-.stat span{font-size:13px;color:var(--soft)}
-table{width:100%;border-collapse:collapse;background:var(--card);border-radius:14px;overflow:hidden;border:1px solid var(--line)}
-th,td{padding:10px 12px;text-align:start;border-bottom:1px solid var(--line);vertical-align:top}
-th{background:light-dark(#eff4fa,#1d2e42);font-size:14px}
-tr.st{cursor:pointer}tr.st:hover td{background:light-dark(#faf9ff,#1b2c40)}
-td.num{font-weight:800;white-space:nowrap}
-.acts{list-style:none;margin:0;padding:0;display:grid;gap:4px}
-.acts li{display:flex;gap:8px;align-items:baseline;font-size:14px}
-.acts .p{font-weight:800;color:var(--ok);min-width:36px}
-.acts .lab{color:var(--soft);font-size:12px}
-.empty{text-align:center;color:var(--soft);padding:30px}
-/* لوحة التميز */
-.board{background:radial-gradient(ellipse at top,#2a63a8,#142f50 70%);color:#fff;border-radius:22px;padding:24px;position:relative;overflow:hidden}
-.board h2{margin:0;text-align:center;font-size:clamp(24px,4vw,36px)}
-.board .sub{text-align:center;opacity:.8;margin:2px 0 14px;font-size:14px}
-.sw{display:flex;justify-content:center;gap:8px;margin-bottom:18px}
-.sw button{background:rgba(255,255,255,.12);color:#fff;border:2px solid rgba(255,255,255,.25);border-radius:999px;padding:6px 16px;font-weight:800;cursor:pointer}
-.sw button[aria-pressed=true]{background:#fff;color:var(--deep);border-color:#fff}
-.pod{display:flex;justify-content:center;align-items:flex-end;gap:12px;margin:6px 0 20px;min-height:200px}
-.pc{width:min(30%,190px);text-align:center}
-.pc .av{width:62px;height:62px;border-radius:50%;margin:0 auto 6px;display:flex;align-items:center;justify-content:center;font:800 26px/1 "Baloo Bhaijaan 2",Noto Emoji;color:#142f50}
-.pc .nm{font-weight:800;font-size:clamp(15px,2.4vw,20px);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.pc .sc{opacity:.9;font-size:14px}
-.pc .bar{margin-top:8px;border-radius:14px 14px 0 0;display:flex;align-items:flex-start;justify-content:center;padding-top:8px;font:800 30px/1 "Baloo Bhaijaan 2",Noto Emoji}
-.pc.g .av,.pc.g .bar{background:var(--gold)}.pc.s .av,.pc.s .bar{background:var(--silver)}.pc.b .av,.pc.b .bar{background:var(--bronze)}
-.pc.g .bar{height:120px}.pc.s .bar{height:84px}.pc.b .bar{height:60px}
-.pc .bar{color:rgba(0,0,0,.45)}
-.rest{list-style:none;margin:0 auto;padding:0;max-width:640px;display:grid;gap:8px}
-.rest li{display:flex;align-items:center;gap:12px;background:rgba(255,255,255,.1);border-radius:14px;padding:10px 14px}
-.rest .r{font:800 18px/1 "Baloo Bhaijaan 2",Noto Emoji;width:30px;text-align:center;opacity:.8}
-.rest .n{flex:1;font-weight:700}.rest .v{font-weight:800}
-.board .hint{text-align:center;opacity:.75;font-size:13px;margin-top:14px}
-.board:fullscreen{border-radius:0;padding:40px;overflow:auto}
-.board:fullscreen .pod{min-height:300px}.board:fullscreen .pc.g .bar{height:180px}.board:fullscreen .pc.s .bar{height:130px}.board:fullscreen .pc.b .bar{height:95px}
-.board:fullscreen .rest li{font-size:20px}
-.fsb{position:absolute;top:14px;inset-inline-end:14px;background:rgba(255,255,255,.15);color:#fff;border:0;border-radius:10px;padding:6px 12px;font-weight:800;cursor:pointer}
-@media (max-width:720px){.start{grid-template-columns:1fr}.sess{grid-template-columns:1fr;text-align:center}.qr{margin:0 auto}.meta{justify-content:center}
- .stat b{font-size:22px} th:nth-child(4),td:nth-child(4){display:none}}
-@media (prefers-reduced-motion:no-preference){.pc{animation:up .5s ease both}.pc.s{animation-delay:.1s}.pc.b{animation-delay:.2s}@keyframes up{from{transform:translateY(20px);opacity:0}}}
-[hidden]{display:none!important}
-body,button,input,select,textarea{font-variant-emoji:text}h1,h2,h3,h4{letter-spacing:0}.hero .fig{background:none;border:0;padding:0;border-radius:0}#heroart text:not([fill]){fill:#fff}.fig svg text:not([fill]){fill:var(--ink)}:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}</style>
+.hd{background:#ffd98a;overflow:hidden}.hd .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,520px);align-items:end;gap:16px}.hd .tx{align-self:center;padding-block:24px}.hd h1{font-size:clamp(36px,5.4vw,62px)}.hd p{font-size:18px;margin-top:6px}.hd svg{display:block;width:100%}
+@media(max-width:760px){.hd .wrap{grid-template-columns:1fr}.hd .tx{padding-bottom:0}}
+main{padding-block:24px 70px}
+.st2{display:grid;grid-template-columns:1.25fr 1fr;gap:18px}@media(max-width:760px){.st2{grid-template-columns:1fr}}
+.st2 .pan{display:grid;gap:10px;align-content:start}.new{background:#1580b4;color:#fff}.new input{color:var(--ink)}
+input.f{border:3px solid var(--ink);border-radius:16px;min-height:54px;padding:6px 16px;font-size:18px;width:100%;background:#fff}input.code{letter-spacing:8px;text-transform:uppercase;direction:ltr;text-align:center;font:800 26px/1 var(--d)}
+.err{font-weight:600;min-height:1.6em}.pan:not(.new) .err{color:#971d30}
+.tick{display:grid;grid-template-columns:auto 1fr;background:#fff;border-radius:28px;overflow:hidden}.tick .cd{background:var(--sun);padding:20px 34px;border-inline-end:5px dashed #fff;text-align:center;display:grid;align-content:center;box-shadow:inset 0 0 0 0}.cd b{font:800 clamp(52px,8vw,92px)/1.05 var(--d);direction:ltr;letter-spacing:6px}.tick .tin{padding:18px 22px;display:flex;gap:18px;align-items:center;flex-wrap:wrap}.qr{width:132px;flex:none}.qr svg{display:block;width:100%;height:auto}.chips{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px}.chip{background:#e3f1f9;border-radius:12px;padding:3px 12px;font-weight:600;font-size:15px}.chip.w{background:#ffe6e8;color:#971d30}.lnk{direction:ltr;text-align:right;font-size:14px;overflow-wrap:anywhere;color:var(--soft);margin-bottom:10px}.tick .btn{font-size:16px;padding:7px 16px}
+@media(max-width:700px){.tick{grid-template-columns:1fr}.tick .cd{border-inline-end:0;border-bottom:5px dashed #fff}}
+.tabs{display:flex;gap:10px;margin:22px 0 16px;flex-wrap:wrap}.tabs button{background:#fff;border-radius:18px;padding:8px 18px 8px 22px;font:700 19px/1.3 var(--d);display:flex;gap:8px;align-items:center}.tabs [aria-selected=true]{background:var(--ink);color:#fff}
+.kp{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-bottom:16px}.kp div{border-radius:24px;padding:14px 18px;color:#fff;display:grid;grid-template-columns:1fr auto;align-items:center}.kp b{font:800 46px/1 var(--d)}.kp span{font-weight:600}.kp img{grid-row:1/3;grid-column:2}@media(max-width:760px){.kp{grid-template-columns:repeat(2,minmax(0,1fr))}.kp b{font-size:36px}.kp img{width:38px;height:38px}}
+table{width:100%;border-collapse:collapse}th{font-weight:600;color:var(--soft);font-size:15px;text-align:start;padding:6px 8px}td{padding:10px 8px;border-top:2px solid #e6edf7}tr.st{cursor:pointer}tr.st:hover{background:#f3f9fd}.who0{display:flex;align-items:center;gap:10px;font-weight:700}.who0 i{width:42px;height:42px;border-radius:50%;display:grid;place-items:center;color:#fff;font:700 20px/1 var(--d);flex:none}.who0 u{text-decoration:none;color:var(--soft);font-size:13px}
+.al{list-style:none;margin:0;padding:10px 14px;background:#f3f9fd;border-radius:16px;display:grid;gap:6px}.al li{display:flex;gap:10px;align-items:center}.al b{min-width:34px}
+.ht{overflow-x:auto}.ht table{min-width:640px;border-collapse:separate;border-spacing:3px}.ht td{border:0;padding:0}.ht th{text-align:center;font-size:14px;line-height:1.3}.ht th:first-child{text-align:start}.ht td.c{height:48px;text-align:center;border-radius:8px;font:700 18px/1 var(--d);min-width:70px}.ht td.lo{box-shadow:inset 0 0 0 3px var(--coral)}.ht tr.st td:first-child{padding:4px 2px;min-width:150px}
+.leg{display:flex;gap:6px 16px;flex-wrap:wrap;font-size:14px;color:var(--soft);margin-top:10px;align-items:center}.leg i{display:inline-block;width:22px;height:16px;border-radius:4px;vertical-align:middle;margin-inline-end:5px}
+.g2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:16px;align-items:start}@media(max-width:860px){.g2{grid-template-columns:minmax(0,1fr)}}
+.big{font:700 clamp(22px,3vw,30px)/1.45 var(--d);margin-bottom:16px;text-wrap:balance}
+.hardt .sbt{flex:1 1 100%;height:12px;order:5}.hardt b.v{font:700 20px/1 var(--d)}
+.prof{background:#fffbe9;border:4px solid var(--sun);border-radius:26px;padding:20px;margin-top:14px}
+.board{background:#24347a;color:#fff;border-radius:28px;padding:26px 18px;text-align:center;position:relative}.board:fullscreen{display:grid;align-content:center;border-radius:0}.board h2{font-size:38px}.sw2{display:flex;gap:8px;justify-content:center;margin:14px 0}.sw2 button{background:#3f4f9c;color:#fff;border-radius:14px;padding:6px 20px;font-weight:600}.sw2 [aria-pressed=true]{background:var(--sun);color:var(--ink)}
+.pod{display:flex;justify-content:center;align-items:flex-end;gap:12px;min-height:250px}.pc{width:min(190px,31%);display:grid;justify-items:center;gap:2px}.pc .nm{font:700 22px/1.3 var(--d)}.pc .br{width:100%;border-radius:16px 16px 0 0;display:grid;place-items:center;font:800 50px/1 var(--d);color:var(--ink)}.pc .br.p1{height:150px;background:var(--sun)}.pc .br.p2{height:108px;background:#cfe3f3}.pc .br.p3{height:78px;background:#f3b58a}
+.rst{list-style:none;margin:14px auto 0;padding:0;max-width:560px;display:grid;gap:6px}.rst li{background:#33448f;border-radius:14px;padding:8px 16px;display:flex;gap:12px}.rst .n{flex:1;text-align:start;font-weight:600}
+.emp{text-align:center;padding:26px 10px}.nt{font-size:15px;color:var(--soft);margin-top:12px}
+</style>
 </head>
 <body>
-<header class="top"><div class="wrap">
- <div><h1>لوحة المدربة</h1><p>متابعة أنشطة المتدربات مباشرة · English Language Labs</p></div>
- <a class="home" href="index.html">🏠 الرئيسية</a>
-</div></header>
+<div class="bar"><div class="wrap"><a href="index.html">الصفحة الرئيسية</a><span class="en">English Language Labs</span></div></div>
+<header class="hd"><div class="wrap"><div class="tx"><h1>لوحة المدربة</h1><p>تابعي متدرباتك لحظة بلحظة، واعرفي أين يحتجن دعمك.</p></div><div id="art" aria-hidden="true"></div></div></header>
 <main class="wrap">
- <div id="nocfg" class="card" hidden style="margin-top:20px"><h2 style="margin-top:0">لم يُربط الموقع بقاعدة البيانات بعد</h2><p>أضيفي رابط مشروع Supabase ومفتاح anon في الملف <b dir="ltr">track-config.js</b>.</p></div>
-
- <section id="start" class="start" hidden>
-  <div class="card"><h2>جلسة جديدة</h2><p>أنشئي جلسة لهذا اللقاء، واعرضي الرمز للمتدربات.</p>
-   <label for="tn"><b>اسمك كما سيظهر للمتدربات</b></label><input id="tn" class="f" maxlength="40" placeholder="مثال: أ. نورة">
-   <div class="row"><button class="btn" id="mk">إنشاء جلسة</button></div><div class="err" id="e1" role="alert"></div></div>
-  <div class="card"><h2>فتح جلسة قائمة</h2><p>إذا أنشأتِ جلسة من جهاز آخر أو أغلقتِ الصفحة.</p>
-   <label for="oc"><b>رمز الجلسة</b></label><input id="oc" class="f code" maxlength="5" autocomplete="off">
-   <div class="row"><button class="btn ghost" id="op">فتح</button></div><div class="err" id="e2" role="alert"></div></div>
- </section>
- <p class="note" id="snote" hidden>🔒 لا تُحفظ إلا الأسماء والأنشطة المنجزة، وتُحذف الجلسة وكل بياناتها تلقائيًا بعد ساعتين من إنشائها.</p>
-
- <section id="live" hidden>
-  <div class="card sess">
-   <div class="qr" id="qr" aria-hidden="true"></div>
-   <div><div style="color:var(--soft);font-weight:700">رمز الجلسة</div><div class="codebig" id="code"></div>
-    <div class="meta"><span class="pill" id="who"></span><span class="pill" id="left"></span><span class="pill" id="sync">…</span></div>
-    <div class="link" id="lnk"></div>
-    <div style="display:flex;gap:8px;margin-top:10px;flex-wrap:wrap"><button class="btn ghost" id="cp">نسخ رابط الانضمام</button><button class="btn ghost" id="end">إنهاء العرض على هذا الجهاز</button></div>
-   </div>
-  </div>
-  <div class="tabs" role="tablist">
-   <button class="tab" role="tab" id="t1" aria-selected="true" aria-controls="p1">📋 المتابعة</button>
-   <button class="tab" role="tab" id="t2" aria-selected="false" aria-controls="p2">🏆 لوحة التميز</button>
-  </div>
-  <div id="p1" role="tabpanel" aria-labelledby="t1">
-   <div class="stat"><div><b id="sN">0</b><span>متدربة</span></div><div><b id="sA">0</b><span>نشاط منجز</span></div><div><b id="sP">0</b><span>متوسط النقاط</span></div></div>
-   <table><thead><tr><th>المتدربة</th><th>الأنشطة</th><th>النقاط</th><th>آخر نشاط</th></tr></thead><tbody id="tb"></tbody></table>
-   <p class="note">انقري اسم المتدربة لتري أسماء التمارين التي حلّتها ونقاط كل تمرين. النقاط: 10 للنشاط بلا أخطاء، وتنقص 2 لكل محاولة خاطئة (أقلها 4).</p>
-  </div>
-  <div id="p2" role="tabpanel" aria-labelledby="t2" hidden>
-   <div class="board" id="board">
-    <button class="fsb" id="fs">⛶ ملء الشاشة</button>
-    <h2>🏆 لوحة التميز</h2><p class="sub" id="bsub"></p>
-    <div class="sw"><button id="bBest" aria-pressed="true">⭐ الأفضل</button><button id="bFast" aria-pressed="false">⚡ الأسرع</button></div>
-    <div class="pod" id="pod"></div><ol class="rest" id="rest"></ol><p class="hint" id="bhint"></p>
-   </div>
-  </div>
- </section>
+<section id="start" hidden>
+ <div id="nocfg" class="pan" hidden style="margin-bottom:18px"><h2>الموقع غير مربوط بقاعدة البيانات هنا</h2><p>تعمل الجلسات من رابط الموقع المنشور بعد تعبئة ملف <b class="en">track-config.js</b>. يمكنك الآن مشاهدة مثال ببيانات تجريبية.</p></div>
+ <div class="st2"><div class="pan new" id="c1"><h2 style="margin:0">جلسة جديدة</h2><label for="tn">اسمك كما سيظهر للمتدربات</label><input id="tn" class="f" maxlength="40" placeholder="مثال: أ. نورة"><button class="btn s" id="mk">إنشاء الجلسة</button><div class="err" id="e1" role="alert"></div></div>
+ <div class="pan" id="c2"><h2 style="margin:0">فتح جلسة قائمة</h2><label for="oc">رمز الجلسة</label><input id="oc" class="f code" maxlength="5" autocomplete="off"><button class="btn" id="op">فتح</button><div class="err" id="e2" role="alert"></div></div></div>
+ <p style="margin-top:18px;display:flex;gap:14px;align-items:center;flex-wrap:wrap"><button class="btn w" id="dm">شاهدي مثالًا ببيانات تجريبية</button><span>لا يُحفظ إلا الاسم والأنشطة المنجزة، وتُحذف الجلسة بعد ساعتين من إنشائها.</span></p>
+</section>
+<section id="live" hidden>
+ <div class="tick"><div class="cd"><span>رمز الجلسة</span><b id="code"></b></div><div class="tin"><div class="qr" id="qr" aria-hidden="true"></div><div style="flex:1 1 260px"><div class="chips"><span class="chip" id="who"></span><span class="chip" id="left"></span><span class="chip" id="sync">…</span></div><div class="lnk" id="lnk"></div><div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn w" id="cp">نسخ رابط الانضمام</button><button class="btn w" id="csv">حفظ النتائج في ملف</button><button class="btn w" id="end">إغلاق العرض</button></div></div></div></div>
+ <div class="tabs" role="tablist" id="tabs"></div>
+ <div id="p0" role="tabpanel"></div>
+ <div id="p1" role="tabpanel" hidden></div>
+ <div id="p2" role="tabpanel" hidden><div class="board" id="board"><h2>لوحة التميز</h2><p id="bsub"></p><div class="sw2"><button data-m="best" aria-pressed="true">الأعلى نقاطًا</button><button data-m="fast" aria-pressed="false">الأسرع</button><button id="fs">ملء الشاشة</button></div><div class="pod" id="pod"></div><ol class="rst" id="rst"></ol></div></div>
+</section>
 </main>
+<footer><div class="wrap"><div class="crd0"><b>إعداد مدربة المقرر: نورة مبارك الدوسري</b><b>تصميم مدربة الذكاء الاصطناعي: صافية القرني</b></div></div></footer>
+<script src="track-config.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js"></script>
+<script src="lab-icons.js"></script><script src="lab-core.js"></script><script src="lab-games-1.js"></script><script src="lab-games-2.js"></script><script src="lab-games-3.js"></script><script src="level1-content.js"></script><script src="level1-meta.js"></script>
 <script>
 (function(){
-const CFG=window.TRACK_CFG||{},$=s=>document.querySelector(s),TTL=2*3600e3;
-const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-if(!CFG.url||!CFG.key){$('#nocfg').hidden=false;return}
+const CFG=window.TRACK_CFG||{},CON=!!(CFG.url&&CFG.key),TTL=2*3600e3;
+$('#art').innerHTML=PIC(520,230,`<path d="M0 206Q130 186 270 200T520 194V230H0Z" fill="#8ccb74"/>`+R(150,22,220,124,'#0f6b57',10,'stroke="#8d5a34" stroke-width="9"')+`<text x="260" y="78" text-anchor="middle" font-size="30" font-weight="800" fill="#fff">Well done!</text>`+[0,1,2,3,4].map(i=>R(196+i*28,126-[18,30,24,40,34][i],18,[18,30,24,40,34][i],['#ffc93c','#f4604f','#8fd6f5','#ffc93c','#8ccb74'][i],3)).join('')+im('woman-teacher',36,78,134)+im('woman-with-headscarf',372,126,84)+im('woman-student',438,120,86)+im('open-book',206,168,50)+im('glowing-star',396,36,52)+im('pencil',274,172,42),'');
+const CLASS={l:'ابدئي اللقاء بجملة تُسمع مرتين ثم تُكتب، واعرضي نشاط استماع على الشاشة للجميع.',r:'اقرئن جملة معًا وحددن الكلمة المفتاح قبل الإجابة.',g:'أعيدي شرح مفتاح القاعدة بمثالين من حياتهن، ثم حلّ جماعي سريع.',v:'خمس دقائق على القاموس المصوّر: صورة على الشاشة والمتدربات ينطقن الكلمة.',w:'إملاء قصير من خمس كلمات في بداية اللقاء، وتصحيح ثنائي.',s:'حوار ثنائي لمدة ثلاث دقائق من مواقف الوحدة، ثم تبديل الأدوار.'};
+const AV=['#1580b4','#c73a68','#25803a','#6a43b8','#c2570c','#0b8474','#8c2f74','#3f4fc0'],avc=n=>AV[[...n].reduce((a,c)=>a+c.charCodeAt(0),0)%8];
+const who=s=>`<span class="who0"><i style="background:${avc(s.name)}">${esc(s.name.trim().charAt(0))}</i>${esc(s.label)}</span>`;
 const rpc=(fn,body)=>fetch(CFG.url.replace(/\/+$/,'')+'/rest/v1/rpc/'+fn,{method:'POST',headers:Object.assign({'Content-Type':'application/json',apikey:CFG.key},/^eyJ/.test(CFG.key)?{Authorization:'Bearer '+CFG.key}:{}),body:JSON.stringify(body)}).then(r=>{if(!r.ok)throw new Error(r.status);return r.json()});
-let code=null,data=null,timer=null,mode='best',skew=0,ended=false;
-const show=on=>{$('#start').hidden=on;$('#snote').hidden=on;$('#live').hidden=!on};
+let code=null,data=null,timer=null,mode='best',skew=0,ended=false,demo=false,tab=0,openSid=new Set(),prof=null,last='';
+const show=on=>{$('#start').hidden=on;$('#live').hidden=!on;$('#nocfg').hidden=CON;$('#c1').hidden=$('#c2').hidden=!CON};
 try{const s=JSON.parse(localStorage.getItem('trk-trainer')||'null');if(s&&Date.now()-s.ts<TTL)code=s.code;const n=localStorage.getItem('trk-tname');if(n)$('#tn').value=n}catch(e){}
-function open(c){code=c;ended=false;try{localStorage.setItem('trk-trainer',JSON.stringify({code:c,ts:Date.now()}))}catch(e){}
- const url=new URL('index.html',location.href);url.searchParams.set('s',c);$('#lnk').textContent=url.href;$('#code').textContent=c;
- $('#qr').innerHTML='';try{const q=qrcode(0,'M');q.addData(url.href);q.make();$('#qr').innerHTML=q.createSvgTag({cellSize:4,margin:0,scalable:true})}catch(e){$('#qr').hidden=true}
- $('#cp').onclick=()=>{navigator.clipboard&&navigator.clipboard.writeText(url.href).then(()=>{$('#cp').textContent='✓ تم النسخ';setTimeout(()=>$('#cp').textContent='نسخ رابط الانضمام',1600)})};
- show(true);poll()}
-$('#mk').onclick=()=>{const n=$('#tn').value.trim();if(!n){$('#e1').textContent='اكتبي اسمك أولًا.';return}$('#mk').disabled=true;$('#e1').textContent='';
- try{localStorage.setItem('trk-tname',n)}catch(e){}
- rpc('trk_new_session',{p_trainer:n}).then(c=>{$('#mk').disabled=false;open(c)}).catch(()=>{$('#mk').disabled=false;$('#e1').textContent='تعذّر الاتصال بقاعدة البيانات.'})};
-$('#op').onclick=()=>{const c=$('#oc').value.trim().toUpperCase();if(c.length!==5){$('#e2').textContent='الرمز 5 خانات.';return}
- rpc('trk_join',{p_code:c}).then(t=>{if(!t){$('#e2').textContent='الرمز غير صحيح أو انتهت الجلسة.';return}open(c)}).catch(()=>{$('#e2').textContent='تعذّر الاتصال.'})};
+function open(c){code=c;ended=false;last='';const url=new URL('index.html',location.href);url.search='';url.hash='';url.searchParams.set('s',c);$('#lnk').textContent=demo?'':url.href;$('#code').textContent=c;$('#cp').hidden=demo;
+ $('#qr').innerHTML='';$('#qr').hidden=demo;if(!demo){try{localStorage.setItem('trk-trainer',JSON.stringify({code:c,ts:Date.now()}))}catch(e){}try{const q=qrcode(0,'M');q.addData(url.href);q.make();$('#qr').innerHTML=q.createSvgTag({cellSize:4,margin:0,scalable:true})}catch(e){$('#qr').hidden=true}}
+ $('#cp').onclick=()=>navigator.clipboard&&navigator.clipboard.writeText(url.href).then(()=>{$('#cp').textContent='نُسخ الرابط';setTimeout(()=>$('#cp').textContent='نسخ رابط الانضمام',1600)}).catch(()=>{});
+ show(true);demo?render():poll()}
+$('#mk').onclick=()=>{const n=$('#tn').value.trim();if(!n){$('#e1').textContent='اكتبي اسمك أولًا.';return}$('#mk').disabled=true;$('#e1').textContent='';try{localStorage.setItem('trk-tname',n)}catch(e){}
+ rpc('trk_new_session',{p_trainer:n}).then(c=>{$('#mk').disabled=false;open(c)}).catch(()=>{$('#mk').disabled=false;$('#e1').textContent='تعذّر الاتصال بقاعدة البيانات. تأكدي من الإنترنت ثم أعيدي المحاولة.'})};
+$('#op').onclick=()=>{const c=$('#oc').value.trim().toUpperCase();if(c.length!==5){$('#e2').textContent='الرمز 5 خانات.';return}rpc('trk_join',{p_code:c}).then(t=>{if(!t){$('#e2').textContent='الرمز غير صحيح أو انتهت الجلسة.';return}open(c)}).catch(()=>{$('#e2').textContent='تعذّر الاتصال، أعيدي المحاولة.'})};
 $('#oc').onkeydown=e=>{if(e.key==='Enter')$('#op').click()};$('#tn').onkeydown=e=>{if(e.key==='Enter')$('#mk').click()};
-$('#end').onclick=()=>{clearTimeout(timer);code=null;try{localStorage.removeItem('trk-trainer')}catch(e){}show(false)};
-
-function poll(){clearTimeout(timer);if(!code)return;rpc('trk_board',{p_code:code}).then(d=>{
-  if(!d){$('#sync').textContent='انتهت الجلسة';$('#sync').className='pill warn';data=null;ended=true;try{localStorage.removeItem('trk-trainer')}catch(e){}return}
-  data=d;skew=Date.now()-new Date(d.now).getTime();$('#sync').className='pill';$('#sync').textContent='🟢 مباشر';render()})
- .catch(()=>{$('#sync').className='pill warn';$('#sync').textContent='⚠ إعادة الاتصال…'}).finally(()=>{if(code&&!ended)timer=setTimeout(poll,5000)})}
-
-function students(){const by=new Map();(data.events||[]).forEach(e=>{let s=by.get(e.sid);if(!s){s={sid:e.sid,name:e.name,acts:[],pts:0};by.set(e.sid,s)}
-  s.acts.push(e);s.pts+=e.points;s.first=s.first||new Date(e.at);s.last=new Date(e.at)});
- const list=[...by.values()],seen={};list.forEach(s=>{seen[s.name]=(seen[s.name]||0)+1;s.label=s.name+(seen[s.name]>1?' ('+seen[s.name]+')':'')});
- list.forEach(s=>{s.n=s.acts.length;s.pace=s.n>1?(s.last-s.first)/1000/(s.n-1):null});return list}
-const ago=d=>{const s=Math.max(0,Math.round((Date.now()-skew-d)/1000));return s<60?'الآن':s<3600?'قبل '+Math.round(s/60)+' د':'قبل '+Math.floor(s/3600)+' س'};
-const fmt=sec=>sec<60?Math.round(sec)+' ث':Math.floor(sec/60)+' د '+Math.round(sec%60)+' ث';
-let openSid=new Set();
-function render(){const L=students();$('#who').textContent='👩‍🏫 '+data.trainer;
- const rem=TTL-(Date.now()-skew-new Date(data.created_at));$('#left').textContent=rem>0?'⏳ تُحذف بعد '+Math.floor(rem/3600e3)+' س '+Math.floor(rem%3600e3/60e3)+' د':'⏳ تُحذف الآن';
- const acts=L.reduce((a,s)=>a+s.n,0);$('#sN').textContent=L.length;$('#sA').textContent=acts;$('#sP').textContent=L.length?Math.round(L.reduce((a,s)=>a+s.pts,0)/L.length):0;
- const T=[...L].sort((a,b)=>b.pts-a.pts||a.last-b.last);
- $('#tb').innerHTML=T.length?T.map(s=>`<tr class="st" data-sid="${esc(s.sid)}" tabindex="0" aria-expanded="${openSid.has(s.sid)}"><td><b>${esc(s.label)}</b></td><td class="num">${s.n}</td><td class="num">⭐ ${s.pts}</td><td>${ago(s.last)}</td></tr>`+
-  (openSid.has(s.sid)?`<tr><td colspan="4"><ul class="acts">${s.acts.map(a=>`<li><span class="p">+${a.points}</span><span>${esc(a.title)} <span class="lab">· ${esc(a.stage)} · ${esc(a.lab)}</span></span></li>`).join('')}</ul></td></tr>`:'')).join('')
-  :`<tr><td colspan="4" class="empty">بانتظار انضمام المتدربات وإنجاز أول نشاط…</td></tr>`;
- document.querySelectorAll('tr.st').forEach(r=>{const t=()=>{const k=r.dataset.sid;openSid.has(k)?openSid.delete(k):openSid.add(k);render()};r.onclick=t;r.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();t()}}});
- drawBoard(L)}
-
-function drawBoard(L){let R,val,sub,hint;
- if(mode==='best'){R=[...L].sort((a,b)=>b.pts-a.pts||a.last-b.last);val=s=>'⭐ '+s.pts;sub='الترتيب بالنقاط، وعند التساوي تتقدم من وصلت أولًا';hint=''}
- else{R=L.filter(s=>s.n>=3).sort((a,b)=>a.pace-b.pace||b.pts-a.pts);val=s=>'⚡ '+fmt(s.pace)+' للنشاط';sub='متوسط الوقت بين نشاط وآخر (من أنجزت 3 أنشطة فأكثر)';hint=L.length>R.length?'تدخل اللوحة كل متدربة تنجز 3 أنشطة.':''}
- $('#bsub').textContent=sub;$('#bhint').textContent=hint;
- const top=R.slice(0,3),cls=['g','s','b'],ord=[1,0,2];
- $('#pod').innerHTML=top.length?ord.filter(i=>top[i]).map(i=>{const s=top[i];return `<div class="pc ${cls[i]}"><div class="av">${esc(s.name.trim().charAt(0))}</div><div class="nm">${esc(s.label)}</div><div class="sc">${val(s)}</div><div class="bar">${i+1}</div></div>`}).join('')
-  :'<p style="opacity:.8;align-self:center">تظهر هنا أوائل المتدربات بعد أول الأنشطة 🌟</p>';
- $('#rest').innerHTML=R.slice(3).map((s,i)=>`<li><span class="r">${i+4}</span><span class="n">${esc(s.label)}</span><span class="v">${val(s)}</span></li>`).join('')}
-const setMode=m=>{mode=m;$('#bBest').setAttribute('aria-pressed',m==='best');$('#bFast').setAttribute('aria-pressed',m==='fast');if(data)render()};
-$('#bBest').onclick=()=>setMode('best');$('#bFast').onclick=()=>setMode('fast');
-const tabs=[[$('#t1'),$('#p1')],[$('#t2'),$('#p2')]];tabs.forEach(([t,p],i)=>t.onclick=()=>tabs.forEach(([t2,p2],j)=>{t2.setAttribute('aria-selected',i===j);p2.hidden=i!==j}));
-$('#fs').onclick=()=>{const b=$('#board');document.fullscreenElement?document.exitFullscreen():b.requestFullscreen&&b.requestFullscreen()};
-document.addEventListener('fullscreenchange',()=>{$('#fs').textContent=document.fullscreenElement?'✕ خروج':'⛶ ملء الشاشة'});
-setInterval(()=>{if(data)render()},30000);
-if(code)open(code);else show(false);
+$('#end').onclick=()=>{clearTimeout(timer);code=null;data=null;prof=null;openSid.clear();if(!demo)try{localStorage.removeItem('trk-trainer')}catch(e){}demo=false;show(false)};
+function poll(){clearTimeout(timer);if(!code||demo)return;const c=code;rpc('trk_board',{p_code:c}).then(d=>{if(code!==c)return;if(!d){$('#sync').textContent='انتهت الجلسة';$('#sync').className='chip w';ended=true;try{localStorage.removeItem('trk-trainer')}catch(e){}return}
+  data=d;skew=Date.now()-new Date(d.now).getTime();$('#sync').className='chip';$('#sync').textContent='متصلة الآن';render()}).catch(()=>{$('#sync').className='chip w';$('#sync').textContent='إعادة الاتصال…'}).finally(()=>{if(code&&!ended&&!demo)timer=setTimeout(poll,5000)})}
+/* sample class: clearly labelled, never sent anywhere */
+$('#dm').onclick=()=>{demo=true;const t=Date.now(),ev=[],K=Object.keys(META).filter(k=>+k.split('-')[0]<=3),S=[['ريم',{l:4,g:1}],['هند',{g:3,w:3}],['لمى',{}],['جود',{l:3,s:2}],['سارة',{r:2,w:2}],['وعد',{g:3,l:2}]];
+ S.forEach(([n,bad],i)=>K.slice(0,13-i%3).forEach((k,j)=>{const u=UNITS[k.split('-')[0]-1],a=actOf(k),b=Math.min(3,(bad[META[k][0][0]]||0)-((i+j)%3?0:1));ev.push({sid:'d'+i,name:n,lab:'',mission:u.en,stage:a.ar,title:a.en,points:10-2*Math.max(0,b),at:new Date(t-3e6+(i*37+j*(150+i*22))*1000).toISOString()})}));
+ data={trainer:'مثال',created_at:new Date(t-36e5).toISOString(),now:new Date(t).toISOString(),events:ev.sort((a,b)=>a.at<b.at?-1:1)};skew=0;$('#sync').className='chip w';$('#sync').textContent='بيانات تجريبية';open('DEMO')};
+const keyOf=e=>{const u=UNITS.find(u=>u.en===e.mission),i=u?u.acts.findIndex(a=>a.en===e.title):-1;return i<0?null:u.n+'-'+(i+1)};
+function students(){const by=new Map();(data.events||[]).forEach(e=>{let s=by.get(e.sid);if(!s){s={sid:e.sid,name:e.name,acts:[],pts:0};by.set(e.sid,s)}const k=keyOf(e);s.acts.push({...e,k,p:e.points});s.pts+=e.points;s.first=s.first||new Date(e.at);s.last=new Date(e.at)});
+ const L=[...by.values()],seen={};L.forEach(s=>{seen[s.name]=(seen[s.name]||0)+1;s.label=s.name+(seen[s.name]>1?' ('+seen[s.name]+')':'');s.n=s.acts.length;s.pace=s.n>1?(s.last-s.first)/1000/(s.n-1):null;s.res=s.acts.filter(a=>a.k&&META[a.k]);s.sk=skillsOf(s.res);s.avg=s.res.length?Math.round(s.res.reduce((a,x)=>a+x.p*10,0)/s.res.length):null});return L}
+const ago=d=>{const s=Math.max(0,Math.round((Date.now()-skew-d)/1000));return s<60?'الآن':s<3600?'قبل '+Math.round(s/60)+' د':'قبل '+Math.floor(s/3600)+' س'},fmt=s=>s<60?Math.round(s)+' ث':Math.floor(s/60)+' د '+Math.round(s%60)+' ث';
+function render(){if(!data)return;const L=students();$('#who').textContent=data.trainer;const rem=TTL-(Date.now()-skew-new Date(data.created_at));$('#left').textContent=rem>0?`تُحذف بعد ${Math.floor(rem/3600e3)} س ${Math.floor(rem%3600e3/60e3)} د`:'تُحذف الآن';
+ const sig=JSON.stringify([data.events.length,[...openSid],prof,tab,mode,Math.floor(Date.now()/60000)]);if(sig===last)return;last=sig;follow(L);analyse(L);board(L)}
+const again=()=>{last='';render()},EMP=`<div class="pan emp">${ic('hourglass-not-done',90)}<p class="big">في انتظار أول نشاط</p><p>اعرضي الرمز على الشاشة، وستظهر المتدربات هنا بعد إنجاز أول نشاط.</p></div>`;
+const rowKeys=(root,f)=>$$('tr.st',root).forEach(r=>{r.tabIndex=0;r.onclick=()=>f(r.dataset.sid);r.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();f(r.dataset.sid)}}});
+function follow(L){const P=$('#p0');if(!L.length){P.innerHTML=EMP;return}const acts=L.reduce((a,s)=>a+s.n,0),av=L.filter(s=>s.avg!==null),m=av.length?Math.round(av.reduce((a,s)=>a+s.avg,0)/av.length):null;
+ P.innerHTML=`<div class="kp">${[['متدربة',L.length,'#1580b4','busts-in-silhouette'],['نشاط منجز',acts,'#c73a68','clipboard'],['متوسط الإتقان',m===null?'…':m+'%','#25803a','bar-chart'],['بلا أي خطأ',L.reduce((a,s)=>a+s.res.filter(x=>x.p===10).length,0),'#6a43b8','glowing-star']].map(([t,v,c,i])=>`<div style="background:${c}"><b>${v}</b><span>${t}</span>${ic(i,54)}</div>`).join('')}</div>
+ <div class="pan"><table><thead><tr><th>المتدربة</th><th>الأنشطة</th><th>النقاط</th><th>آخر نشاط</th></tr></thead><tbody>${[...L].sort((a,b)=>b.pts-a.pts||a.last-b.last).map(s=>`<tr class="st" data-sid="${esc(s.sid)}" aria-expanded="${openSid.has(s.sid)}"><td>${who(s)}</td><td>${s.n}</td><td>${s.pts}</td><td>${ago(s.last)}</td></tr>${openSid.has(s.sid)?`<tr><td colspan="4"><ul class="al">${s.acts.map(a=>`<li><b>${a.points}</b><span>${esc(a.stage)}<span class="en"> ${esc(a.mission||'')}</span></span></li>`).join('')}</ul></td></tr>`:''}`).join('')}</tbody></table><p class="nt">اضغطي اسم المتدربة لتري أنشطتها. النقاط: 10 للنشاط بلا أخطاء، وتنقص 2 لكل خطأ، وأقلها 4.</p></div>`;
+ rowKeys(P,k=>{openSid.has(k)?openSid.delete(k):openSid.add(k);again()})}
+const HC=a=>a>=95?['#14628f','#fff']:a>=85?['#5aa9d6','#1d2956']:a>=75?['#8cc4e4','#1d2956']:a>=65?['#bcdcef','#1d2956']:['#e6f2f9','#1d2956'];
+const nm=l=>l.map(x=>SKILL[x.c][0]).join(' و');
+function analyse(L){const P=$('#p1'),all=L.flatMap(s=>s.res);if(all.length<3){P.innerHTML=EMP.replace('في انتظار أول نشاط','التحليل يحتاج ثلاثة أنشطة على الأقل').replace('اعرضي الرمز على الشاشة، وستظهر المتدربات هنا بعد إنجاز أول نشاط.','كلما أنجزت المتدربات أكثر صار التحليل أدق. القواميس المصوّرة لا تدخل فيه لأنها بلا أخطاء.');return}
+ const sk=skillsOf(all),ok=sk.filter(x=>x.avg!==null).sort((a,b)=>b.avg-a.avg),top=ok[0],low=ok.length>1?ok[ok.length-1]:null;
+ const T={};L.forEach(s=>s.res.forEach(a=>{const t=T[a.k]=T[a.k]||{k:a.k,s:0,n:0,w:[]};t.s+=a.p*10;t.n++;if(a.p<=6)t.w.push(s.label)}));const hard=Object.values(T).map(t=>({...t,avg:Math.round(t.s/t.n)})).filter(t=>t.avg<85).sort((a,b)=>a.avg-b.avg||b.n-a.n).slice(0,6);
+ const grp={};L.forEach(s=>{const w=s.sk.filter(x=>x.avg!==null&&x.avg<85).sort((a,b)=>a.avg-b.avg)[0];if(w)(grp[w.c]=grp[w.c]||[]).push(s)});const C=Object.keys(SKILL);
+ const ps=L.find(s=>s.sid===prof);
+ P.innerHTML=`<div class="pan"><p class="big">${top?`أقوى مهارة في المجموعة ${SKILL[top.c][0]}`:'المهارات ما زالت تتكوّن'}${low&&low.avg<85?`، وأكثر ما يحتاج دعمك ${SKILL[low.c][0]}.`:low?'، ولا توجد مهارة ضعيفة حتى الآن.':'.'}</p>${skillBars(sk)}${low&&low.avg<85?`<p style="margin-top:16px"><b>اقتراح للّقاء:</b> ${CLASS[low.c]}</p>`:''}</div>
+ <div class="g2"><div class="pan hardt"><h2>مواضيع تحتاج إعادة شرح</h2>${hard.length?`<ul class="tps">${hard.map(t=>`<li>${ic(actOf(t.k).icon,42)}<span class="tx"><b dir="auto">${META[t.k][1]}</b><small>${actOf(t.k).ar}، الوحدة ${t.k.split('-')[0]}، أنجزته ${t.n}</small></span><b class="v">${t.avg}%</b><a class="btn w" href="English-Life-1-Lab.html#u${t.k}" target="_blank">افتحي النشاط</a><span class="sbt"><i style="width:${t.avg}%"></i></span>${t.w.length?`<small style="flex:1 1 100%;order:6">تعثّرت فيه: ${t.w.map(esc).join('، ')}</small>`:''}</li>`).join('')}</ul>`:'<p>كل المواضيع المنجزة فوق 85%.</p>'}</div>
+ <div class="pan"><h2>مجموعات دعم مقترحة</h2>${Object.keys(grp).length?`<ul class="tps">${Object.entries(grp).sort((a,b)=>b[1].length-a[1].length).map(([c,l])=>`<li>${ic(SKILL[c][1],46)}<span class="tx"><b>${SKILL[c][0]}</b><br>${l.map(s=>esc(s.label)).join('، ')}</span></li>`).join('')}</ul><p class="nt">كل متدربة في مجموعة أضعف مهارة عندها، إن كانت أقل من 85%.</p>`:'<p>لا توجد متدربة تحتاج مجموعة دعم الآن.</p>'}</div></div>
+ <div class="pan" style="margin-top:16px"><h2>مستوى كل متدربة</h2><div class="ht"><table><thead><tr><th>اضغطي الاسم للتفاصيل</th>${C.map(c=>`<th>${ic(SKILL[c][1],28)}<br>${SKILL[c][0]}</th>`).join('')}</tr></thead><tbody>${[...L].sort((a,b)=>(a.avg??999)-(b.avg??999)).map(s=>`<tr class="st" data-sid="${esc(s.sid)}" aria-expanded="${prof===s.sid}"><td>${who(s)}</td>${C.map(c=>{const x=s.sk.find(y=>y.c===c);if(x.avg===null)return `<td class="c" style="background:#f3f5fa;color:#56618a;font-size:13px;font-weight:400" title="${x.n} أنشطة">${x.n?'قليل':'لم تبدأ'}</td>`;const[b,f]=HC(x.avg);return `<td class="c ${x.avg<65?'lo':''}" style="background:${b};color:${f}" title="${SKILL[c][0]}: ${x.avg}% من ${x.n} أنشطة">${x.avg}</td>`}).join('')}</tr>`).join('')}</tbody></table></div><div class="leg"><span><i style="background:#e6f2f9;box-shadow:inset 0 0 0 3px var(--coral)"></i>تحتاج تدريبًا، أقل من 65</span><span><i style="background:#8cc4e4"></i>جيدة، من 65 إلى 84</span><span><i style="background:#14628f"></i>نقطة قوة، 85 فأكثر</span></div>${ps?profile(ps):''}</div>`;
+ rowKeys(P,k=>{prof=prof===k?null:k;again();const p=$('.prof');if(p)p.scrollIntoView({block:'nearest',behavior:'smooth'})})}
+function profile(s){const ok=s.sk.filter(x=>x.avg!==null),hi=ok.filter(x=>x.avg>=85).sort((a,b)=>b.avg-a.avg),lo=ok.filter(x=>x.avg<85).sort((a,b)=>a.avg-b.avg),w=s.res.filter(a=>a.p<=8).sort((a,b)=>a.p-b.p).slice(0,4);
+ return `<div class="prof">${who(s)}<p class="big" style="margin-top:10px">${hi.length?'قوية في '+nm(hi.slice(0,3))+'. ':''}${lo.length?'تحتاج تدريبًا في '+nm(lo.slice(0,2))+'.':hi.length?'لا نقاط ضعف ظاهرة حتى الآن.':'أنشطتها قليلة، والحكم على مستواها مبكر.'}</p>${skillBars(s.sk)}${w.length?`<h3 style="margin-top:16px">أنشطة تعيدها</h3><ul class="tps">${w.map(a=>`<li>${ic(actOf(a.k).icon,36)}<span class="tx"><b dir="auto">${META[a.k][1]}</b><small>${actOf(a.k).ar}، الوحدة ${a.k.split('-')[0]}، ${a.p} من 10</small></span></li>`).join('')}</ul>`:''}</div>`}
+function board(L){const best=mode==='best',R=best?[...L].sort((a,b)=>b.pts-a.pts||a.last-b.last):L.filter(s=>s.n>=3).sort((a,b)=>a.pace-b.pace||b.pts-a.pts),v=s=>best?s.pts+' نقطة':fmt(s.pace)+' للنشاط';$('#bsub').textContent=best?'الترتيب بالنقاط، وعند التساوي تتقدم من وصلت أولًا':'متوسط الوقت بين الأنشطة، لمن أنجزت ثلاثة فأكثر';
+ const t=R.slice(0,3);$('#pod').innerHTML=t.length?[1,0,2].filter(i=>t[i]).map(i=>`<div class="pc">${ic(['1st-place-medal','2nd-place-medal','3rd-place-medal'][i],i?56:74)}<span class="nm">${esc(t[i].label)}</span><span>${v(t[i])}</span><div class="br p${i+1}">${i+1}</div></div>`).join(''):'<p style="align-self:center">يظهر هنا أوائل المتدربات بعد الأنشطة الأولى.</p>';$('#rst').innerHTML=R.slice(3).map((s,i)=>`<li><span>${i+4}</span><span class="n">${esc(s.label)}</span><span>${v(s)}</span></li>`).join('');$$('[data-m]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.m===mode))}
+$$('[data-m]').forEach(b=>b.onclick=()=>{mode=b.dataset.m;again()});$('#fs').onclick=()=>{const b=$('#board');document.fullscreenElement?document.exitFullscreen():b.requestFullscreen&&b.requestFullscreen().catch(()=>{})};
+$('#tabs').innerHTML=[['المتابعة','clipboard'],['تحليل المستوى','bar-chart'],['لوحة التميز','trophy']].map(([t,i],k)=>`<button role="tab" aria-selected="${!k}">${ic(i,30)}${t}</button>`).join('');$$('#tabs button').forEach((b,i,A)=>b.onclick=()=>{tab=i;A.forEach((x,j)=>{x.setAttribute('aria-selected',j===i);$('#p'+j).hidden=j!==i})});
+$('#csv').onclick=()=>{if(!data)return;const L=students(),C=Object.keys(SKILL),q=x=>{x=String(x??'');if(/^[=+\-@]/.test(x))x="'"+x;return '"'+x.replace(/"/g,'""')+'"'},rows=[['المتدربة','الأنشطة','النقاط','متوسط الإتقان %',...C.map(c=>SKILL[c][0]+' %'),'مواضيع للمراجعة'],...L.map(s=>[s.label,s.n,s.pts,s.avg,...C.map(c=>s.sk.find(x=>x.c===c).avg),s.res.filter(a=>a.p<=6).map(a=>META[a.k][1]).join('، ')])];
+ const a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['\ufeff'+rows.map(r=>r.map(q).join(',')).join('\r\n')],{type:'text/csv'}));a.download=`English-Labs-${code}.csv`;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),4000)};
+setInterval(render,30000);if(code&&CON)open(code);else{code=null;show(false)}
 })();
 </script>
 </body>

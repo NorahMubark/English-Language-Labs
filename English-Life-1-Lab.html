@@ -8,19 +8,20 @@
 <link rel="stylesheet" href="lab-fonts.css"><link rel="stylesheet" href="lab-style.css">
 </head>
 <body>
-<div class="bar"><div class="wrap"><a href="index.html">كل الأرباع</a><span>إعداد المدربة: صافية محمد القرني</span></div></div>
+<div class="bar"><div class="wrap"><span style="display:flex;gap:22px"><a href="index.html">كل الأرباع</a><a href="#report">مستواي</a></span><span class="by"><span>إعداد مدربة المقرر: نورة مبارك الدوسري</span><span>تصميم مدربة الذكاء الاصطناعي: صافية القرني</span></span></div></div>
 <div id="home">
 <header class="hero"><div class="wrap tx"><h1>رحلتك إلى الإنجليزية تبدأ هنا</h1><p>اثنتا عشرة وحدة على ثلاثة أرباع، وفي كل وحدة قاموس مصوّر وألعاب تسمعين فيها وتقرئين وتكتبين وتتكلمين. أكملي الوحدة لتختمي طابعها.</p>
-<div class="name"><input id="nm" maxlength="40" placeholder="اكتبي اسمك للشهادة" aria-label="اسمك"><button class="btn s" id="go">ابدئي الرحلة</button></div></div><div id="hero"></div></header>
+<div class="name"><input id="nm" maxlength="40" placeholder="اكتبي اسمك للشهادة" aria-label="اسمك"><button class="btn s" id="go">ابدئي الرحلة</button><a class="btn w" href="#report">مستواي</a></div></div><div id="hero"></div></header>
 <section class="album" id="album"><div class="wrap"><div class="albh"><h2>ألبوم الطوابع</h2><b id="tot"></b></div><div id="stamps"></div></div></section>
-<footer><div class="wrap">الأنشطة والجمل أصلية ومبنية على مواضيع كتاب Life 1، ولا تغني عن الكتاب. الرسوم: Fluent Emoji من مايكروسوفت (رخصة MIT).</div></footer>
+<footer><div class="wrap"><div class="crd0"><b>إعداد مدربة المقرر: نورة مبارك الدوسري</b><b>تصميم مدربة الذكاء الاصطناعي: صافية القرني</b></div>الأنشطة والجمل أصلية ومبنية على مواضيع كتاب Life 1، ولا تغني عن الكتاب. الرسوم: Fluent Emoji من مايكروسوفت (رخصة MIT).</div></footer>
 </div>
+<main id="rep" class="rep" hidden></main>
 <div id="unit" hidden>
 <header class="uh"><div class="wrap"><div class="tx"><button id="back">العودة إلى الألبوم</button><h1 id="mt"></h1><p id="msub"></p></div><div id="usc" aria-hidden="true"></div></div></header>
 <nav class="steps" aria-label="أنشطة الوحدة"><div class="wrap" id="steps"></div></nav>
 <main id="stage"></main>
 </div>
-<script src="lab-icons.js"></script><script src="lab-core.js"></script><script src="lab-games-1.js"></script><script src="lab-games-2.js"></script><script src="lab-games-3.js"></script><script src="level1-content.js"></script><script src="lab-shell.js"></script>
+<script src="lab-icons.js"></script><script src="lab-core.js"></script><script src="lab-games-1.js"></script><script src="lab-games-2.js"></script><script src="lab-games-3.js"></script><script src="level1-content.js"></script><script src="level1-meta.js"></script><script src="lab-shell.js"></script>
 <script src="track-config.js"></script><script src="track.js"></script>
 </body>
 </html>
